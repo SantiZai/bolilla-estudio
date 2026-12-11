@@ -338,6 +338,10 @@ h1, h2, p { margin: 0; }
 
 .progress-group__topics li {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 7px;
   padding-left: 17px;
   color: var(--muted);
   font-size: .76rem;
@@ -355,6 +359,22 @@ h1, h2, p { margin: 0; }
   border: solid var(--complete);
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
+}
+
+.progress-topic__undo {
+  min-height: 24px;
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--violet-dark);
+  font-size: .68rem;
+  font-weight: 750;
+}
+
+.progress-topic__undo:hover {
+  border-color: #cabaf2;
+  background: #f6f2ff;
 }
 
 .draw-panel {

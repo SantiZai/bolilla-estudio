@@ -60,6 +60,15 @@ function saveCompletedTopics() {
   }
 }
 
+function setTopicCompleted(key, completed) {
+  if (completed) completedTopics.add(key);
+  else completedTopics.delete(key);
+
+  saveCompletedTopics();
+  renderProgress();
+  updateButtons();
+}
+
 function renderProgress() {
   const groups = document.createDocumentFragment();
   let total = 0;
@@ -84,6 +93,8 @@ function renderProgress() {
     const heading = document.createElement('div');
     heading.className = 'progress-group__heading';
     const title = document.createElement('h3');
+    title.id = `progress-bolilla-${id}`;
+    title.tabIndex = -1;
     title.textContent = `Bolilla ${id}`;
     const count = document.createElement('span');
     count.className = 'progress-group__count';
@@ -99,7 +110,19 @@ function renderProgress() {
       list.setAttribute('aria-label', 'Temas completados');
       for (const topic of done) {
         const item = document.createElement('li');
-        item.textContent = topic;
+        const label = document.createElement('span');
+        label.textContent = topic;
+        const undo = document.createElement('button');
+        undo.className = 'progress-topic__undo';
+        undo.type = 'button';
+        undo.textContent = 'Desmarcar';
+        undo.setAttribute('aria-label', `Desmarcar: ${topic}`);
+        undo.addEventListener('click', () => {
+          const restoreFocus = document.activeElement === undo;
+          setTopicCompleted(topicKey(id, topic), false);
+          if (restoreFocus) document.getElementById(title.id)?.focus({ preventScroll: true });
+        });
+        item.append(label, undo);
         list.append(item);
       }
       group.append(list);
@@ -283,12 +306,7 @@ completeButton.addEventListener('click', () => {
   if (loading || drawing || !currentDraw) return;
 
   const key = topicKey(currentDraw.id, currentDraw.topic);
-  if (completedTopics.has(key)) completedTopics.delete(key);
-  else completedTopics.add(key);
-
-  saveCompletedTopics();
-  renderProgress();
-  updateButtons();
+  setTopicCompleted(key, !completedTopics.has(key));
 });
 
 document.querySelector('#open-help').addEventListener('click', () => helpDialog.showModal());
