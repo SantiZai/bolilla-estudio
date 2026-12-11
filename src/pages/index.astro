@@ -1,0 +1,138 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Cargá tu temario en PDF y sorteá una bolilla con un tema para practicar para el examen." />
+    <meta name="theme-color" content="#f9f8fe" />
+    <link rel="icon" href="/bolillero.svg" type="image/svg+xml" />
+    <title>Bolillero — Repasá de a una bolilla</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/" aria-label="Bolillero, inicio">
+          <img src="/bolillero.svg" width="38" height="38" alt="" />
+          Bolillero
+        </a>
+        <button class="help-button" type="button" id="open-help">
+          <span class="icon icon--info" aria-hidden="true">i</span>
+          Cómo funciona
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="intro" aria-labelledby="app-title">
+        <h1 id="app-title">Repasá de a <span>una bolilla.</span></h1>
+        <p>Cargá el PDF de tu materia y practicá con una bolilla y un tema al azar, como en el examen.</p>
+      </section>
+
+      <div class="panels">
+        <section class="upload-panel" aria-labelledby="upload-title">
+          <h2 id="upload-title">Tu temario</h2>
+          <p class="upload-description">Subí el PDF con las bolillas de tu examen.</p>
+
+          <input type="file" id="pdf-input" accept=".pdf,application/pdf" hidden />
+          <button class="dropzone" id="pdf-picker" type="button">
+            <span class="file-mark" aria-hidden="true"><span class="icon icon--file"></span></span>
+            <span class="dropzone__label" id="picker-label">Elegir un PDF</span>
+            <span class="dropzone__hint" id="picker-hint">o arrastralo acá</span>
+          </button>
+
+          <p class="file-status" id="file-status" role="status" aria-atomic="true" hidden>
+            <strong id="file-name"></strong>
+            <span id="file-count"></span>
+          </p>
+          <p class="file-error" id="file-error" role="alert" hidden></p>
+
+          <div class="example-row">
+            <button class="example-button" id="load-example" type="button">
+              <span class="icon icon--bolt" aria-hidden="true"></span>
+              Probar con un ejemplo
+            </button>
+          </div>
+        </section>
+
+        <section class="draw-panel" aria-label="Sorteo" id="draw-panel">
+          <div class="draw-body">
+            <div id="draw-placeholder">
+              <div class="card-scene" aria-hidden="true">
+                <span class="spark spark--left"></span>
+                <span class="spark spark--right"></span>
+                <span class="scene-dot scene-dot--left"></span>
+                <span class="scene-dot scene-dot--right"></span>
+                <div class="cards">
+                  <span class="study-card study-card--back"></span>
+                  <span class="study-card study-card--middle"></span>
+                  <span class="study-card study-card--front"><span id="draw-symbol">?</span></span>
+                </div>
+              </div>
+              <h2 id="draw-title">¿Qué bolilla te toca?</h2>
+              <p id="draw-hint">Cargá un PDF para empezar a sortear.</p>
+            </div>
+
+            <div class="result" id="draw-result" aria-live="polite" aria-atomic="true">
+              <div class="result-content" id="result-content" hidden>
+                <span class="result-bolilla" id="result-bolilla"></span>
+                <span class="result-status" id="result-status" hidden>Completado</span>
+                <h2 class="result-topic" id="result-topic"></h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="draw-actions">
+            <button class="draw-button" type="button" id="draw-button" disabled>
+              <span class="icon icon--dice" aria-hidden="true"></span>
+              <span id="draw-label">Sortear bolilla</span>
+            </button>
+            <button class="complete-button" type="button" id="complete-button" hidden>Marcar como completado</button>
+          </div>
+        </section>
+
+        <aside class="progress-panel" aria-labelledby="progress-title">
+          <h2 id="progress-title">Tu progreso</h2>
+          <p class="progress-empty" id="progress-empty">Cargá un temario para ver los temas y bolillas que ya repasaste.</p>
+          <div class="progress-summary" id="progress-summary" hidden>
+            <div class="progress-counts" role="status" aria-atomic="true">
+              <p id="progress-topics"></p>
+              <p id="progress-bolillas"></p>
+            </div>
+            <progress id="progress-meter" value="0" max="1" aria-label="Temas completados"></progress>
+          </div>
+          <ul class="progress-list" id="progress-list" aria-label="Progreso por bolilla" tabindex="0" hidden></ul>
+        </aside>
+      </div>
+
+      <p class="privacy-note"><span class="icon icon--lock" aria-hidden="true"></span> Tu PDF se procesa en este dispositivo.</p>
+    </main>
+
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+      <form method="dialog">
+        <button class="close-button" aria-label="Cerrar ayuda" autofocus>×</button>
+      </form>
+      <h2 id="help-title">Cómo funciona</h2>
+      <p>Subí un PDF con texto seleccionable y encabezados como <strong>Bolilla 1</strong> o <strong>Unidad 1</strong>. Poné un tema por línea.</p>
+      <div class="format-example">
+        <strong>Bolilla 1</strong>
+        <ul>
+          <li>La Revolución de Mayo</li>
+          <li>La Primera Junta</li>
+        </ul>
+        <strong>Bolilla 2</strong>
+        <ul>
+          <li>El Congreso de Tucumán</li>
+          <li>La Independencia</li>
+        </ul>
+      </div>
+      <p>Cuando toques <strong>Sortear bolilla</strong>, vas a sacar primero una bolilla y después un tema de esa bolilla.</p>
+      <p>Después de responder, tocá <strong>Marcar como completado</strong> para quitar ese tema de los próximos sorteos.</p>
+    </dialog>
+
+    <script src="../scripts/study.js"></script>
+  </body>
+</html>
